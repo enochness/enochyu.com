@@ -1,0 +1,47 @@
+<header class="header">
+  <nav>
+    <a href="/" class="header-name">Enoch Yu</a>
+    <div class="header-right">
+      <ul>
+        <li><a href="https://blog.enochyu.com/essays/">Essays</a></li>
+        {{ range slice "resume" }}
+        <li><a href="/{{ . }}/"{{ if eq $.RelPermalink (printf "/%s/" .) }} aria-current="page"{{ end }}>{{ title . }}</a></li>
+        {{ end }}
+      </ul>
+      <span aria-hidden="true">|</span>
+      <div id="social-icons">
+        {{ with .Site.Params.social.youtube }}
+        <a href="{{ . }}" target="_blank" rel="noopener"
+           class="header-icon" aria-label="YouTube" title="YouTube">
+          {{ readFile "static/img/icon-youtube.svg" | safeHTML }}
+        </a>
+        {{ end }}
+        {{ with .Site.Params.social.github }}
+        <a href="{{ . }}" target="_blank" rel="noopener"
+           class="header-icon" aria-label="GitHub" title="GitHub">
+          {{ readFile "static/img/icon-github.svg" | safeHTML }}
+        </a>
+        {{ end }}
+        {{ with .Site.Params.social.blog }}
+        <a href="{{ . }}" target="_blank" rel="noopener"
+           class="header-icon" aria-label="Blog" title="Blog">
+          {{ readFile "static/img/icon-rss.svg" | safeHTML }}
+        </a>
+        {{ end }}
+        <button type="button" class="header-icon" aria-expanded="false"
+                aria-controls="email-reveal" id="reveal-email"
+                aria-label="Email" title="Click to reveal">
+          {{ readFile "static/img/icon-mail.svg" | safeHTML }}
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div id="email-reveal">
+    <div class="header-email-inner">
+      <div class="header-email-content">
+        <div>enoch [at] enochyu [dot] com</div>
+        <div>In case of an emergency, call 911</div>
+      </div>
+    </div>
+  </div>
+</header>

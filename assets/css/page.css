@@ -1,0 +1,143 @@
+.header nav,
+#email-reveal,
+.index-current,
+.index-photos-container,
+.resume-container {
+  width: 45vw;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 1023px) {
+  .header nav,
+  #email-reveal,
+  .index-current,
+  .index-photos-container,
+  .resume-container {
+    width: 90vw;
+  }
+}
+
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  flex: 1;
+}
+body:has(.error-page) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body:has(.error-page) main {
+  display: flex;
+  flex: 1;
+}
+.error-page h1 {
+  font-size: 15vw;
+  color: var(--accent-color);
+}
+.error-page p {
+  font-size: 2.1rem;
+}
+.error-page a {
+  font-size: 1.7rem;
+  margin-top: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+.header ul {
+  display: flex;
+  gap: 1.2rem;
+  list-style: none;
+}
+.header a {
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.header a.header-name {
+  color: var(--accent-color);
+}
+.header a:hover,
+.header a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+#social-icons {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+#social-icons .header-icon {
+  display: inline-flex;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  color: var(--text-gray);
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+#social-icons .header-icon:hover,
+#social-icons .header-icon[aria-expanded="true"] {
+  color: var(--accent-color);
+}
+#social-icons svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#email-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+  text-align: right;
+  line-height: 1.4;
+  color: var(--text-gray);
+}
+#email-reveal.open {
+  grid-template-rows: 1fr;
+}
+.header-email-inner {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+#email-reveal.open .header-email-inner {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease, visibility 0s;
+}
+.header-email-content {
+  padding-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #email-reveal,
+  .header-email-inner {
+    transition: none;
+  }
+}
+
+

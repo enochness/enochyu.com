@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #FDFCFA;
+  --bg-color2: #F5F5F5;
+  --accent-color: #880808;
+  --text-dark: #1B1212;
+  --text-gray: #333333;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+  color: var(--text-dark);
+  background-color: var(--bg-color);
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+

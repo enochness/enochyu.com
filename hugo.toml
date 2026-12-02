@@ -1,0 +1,16 @@
+baseURL = 'https://enochyu.com/'
+title = 'Enoch Yu'
+locale = 'en-us'
+
+enableRobotsTXT = true
+disableKinds = ["section", "taxonomy"]
+
+[params]
+  [params.social]
+    youtube = "https://www.youtube.com/@enochness"
+    github = "https://github.com/enochness"
+    blog = "https://blog.enochyu.com/"
+
+[security]
+  allowContent = ['^text/html$', '^text/markdown$']
+
